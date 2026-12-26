@@ -3,11 +3,13 @@ import json
 import os
 from urllib.parse import urlparse
 
-from flask import Flask, redirect, render_template, request, url_for
+from flask import Flask, jsonify, redirect, render_template, request, url_for
 
 
 def is_valid_url(url):
     """A valid submission link is an http(s) URL with a host and no spaces."""
+    if not isinstance(url, str) or not url:
+        return False
     parts = urlparse(url)
     return parts.scheme in ("http", "https") and bool(parts.netloc) and " " not in url
 
@@ -15,13 +17,13 @@ def is_valid_url(url):
 def validate(form):
     """Return a dict of field -> error message (empty dict means valid)."""
     errors = {}
-    if not form["name"]:
+    if not form.get("name"):
         errors["name"] = "Name is required."
-    if not form["reg_no"]:
+    if not form.get("reg_no"):
         errors["reg_no"] = "Registration number is required."
-    if not form["title"]:
+    if not form.get("title"):
         errors["title"] = "Assignment title is required."
-    if not form["url"]:
+    if not form.get("url"):
         errors["url"] = "Submission URL is required."
     elif not is_valid_url(form["url"]):
         errors["url"] = "Enter a valid URL starting with http:// or https://"
@@ -36,6 +38,9 @@ def load_submissions(path):
 
 
 def save_submissions(path, items):
+    parent = os.path.dirname(os.path.abspath(path))
+    if parent:
+        os.makedirs(parent, exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(items, f, indent=2)
 
@@ -43,6 +48,10 @@ def save_submissions(path, items):
 def create_app(data_file=None):
     app = Flask(__name__)
     app.config["DATA_FILE"] = data_file or os.environ.get("DATA_FILE", "submissions.json")
+
+    @app.get("/health")
+    def health():
+        return jsonify({"status": "ok"}), 200
 
     @app.get("/")
     def index():
@@ -68,4 +77,7 @@ def create_app(data_file=None):
 app = create_app()
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    host = os.environ.get("HOST", "0.0.0.0")
+    port = int(os.environ.get("PORT", "5000"))
+    debug = os.environ.get("FLASK_DEBUG", "0").lower() in ("1", "true", "yes")
+    app.run(host=host, port=port, debug=debug)
