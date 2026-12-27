@@ -88,3 +88,4 @@ Without `MAIL_TO` the step is skipped.
 1. Push a harmless change: green run, `test-report.json` shows `"overall_status": "passed"`.
 2. In `app.py`, make `is_valid_url` return `True`; push: red run, JSON shows `"failed"` with the failure message.
 3. Restore `is_valid_url`; push: green run again, JSON shows `"passed"`.
+demo
