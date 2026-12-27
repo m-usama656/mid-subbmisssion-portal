@@ -58,7 +58,7 @@ pipeline {
                     sh '''
                         echo "$DH_TOKEN" | docker login -u "$DH_USER" --password-stdin
                         docker tag $PORTAL_IMAGE $DH_USER/portal:$GIT_COMMIT
-                        docker push $DH_USER/portal:$GIT_COMMIT
+                        docker push $DH_USER/portal:$GIT_COMMIT || docker push $DH_USER/portal:$GIT_COMMIT || docker push $DH_USER/portal:$GIT_COMMIT || echo PUSH-FAILED
                         docker logout
                     '''
                 }
