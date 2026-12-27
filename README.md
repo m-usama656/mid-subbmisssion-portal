@@ -90,7 +90,27 @@ Without `MAIL_TO` the step is skipped.
 3. Restore `is_valid_url`; push: green run again, JSON shows `"passed"`.
 demo
 
-## Notes
-- GitHub webhook deliveries via localtunnel returned 502 Bad Gateway; Jenkins builds were verified manually.
+## Lab Final: Docker, Compose and Jenkins
 
-- https://hub.docker.com/r/musama656/mid-submission-portal
+Settings: `DATA_DIR` (where submissions are saved, `/data` in the container), `PORT` (default 5000).
+
+### Dockerfile method
+    docker build -t portal .
+    docker run -d --name portal -p 5000:5000 -v portal-data:/data portal
+    docker run --rm portal python -m pytest -v
+    docker rm -f portal
+
+### Compose method
+    docker compose up -d --build
+    docker compose run --rm tests
+    docker compose down
+
+`docker compose down` keeps the submissions. `docker compose down -v` also deletes the volume and all submissions.
+
+### Jenkins
+    docker build -t my-jenkins jenkins
+    docker run -d --name jenkins -p 8080:8080 -v jenkins-final:/var/jenkins_home -v /var/run/docker.sock:/var/run/docker.sock my-jenkins
+
+Pipeline job: Pipeline script from SCM, trigger "GitHub hook trigger for GITScm polling".
+Webhook: `https://<tunnel-url>/github-webhook/`. Docker Hub credential ID: `dockerhub`.
+

@@ -1,8 +1,8 @@
-﻿FROM python:3.11-slim
+FROM python:3.11-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    DATA_FILE=/data/submissions.json \
+    DATA_DIR=/data \
     PORT=5000
 
 WORKDIR /app

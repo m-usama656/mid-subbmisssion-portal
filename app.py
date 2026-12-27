@@ -47,7 +47,8 @@ def save_submissions(path, items):
 
 def create_app(data_file=None):
     app = Flask(__name__)
-    app.config["DATA_FILE"] = data_file or os.environ.get("DATA_FILE", "submissions.json")
+    app.config["DATA_FILE"] = data_file or os.path.join(
+        os.environ.get("DATA_DIR", "data"), "submissions.json")
 
     @app.get("/health")
     def health():
