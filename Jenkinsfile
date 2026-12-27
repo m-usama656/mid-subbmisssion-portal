@@ -1,8 +1,14 @@
 pipeline {
     agent any
+
     triggers { githubPush() }
+
     options { disableConcurrentBuilds() }
-    environment { PORTAL_IMAGE = "portal:${env.BUILD_NUMBER}" }
+
+    environment {
+        PORTAL_IMAGE = "portal:${env.BUILD_NUMBER}"
+    }
+
     stages {
         stage('Docker versions') {
             steps {
@@ -10,12 +16,14 @@ pipeline {
                 sh 'docker compose version'
             }
         }
+
         stage('Build') {
             steps {
                 sh 'rm -f results-*.xml'
                 sh 'docker build -t $PORTAL_IMAGE .'
             }
         }
+
         stage('Test with Docker') {
             steps {
                 sh '''
@@ -26,6 +34,7 @@ pipeline {
                 '''
             }
         }
+
         stage('Test with Compose') {
             steps {
                 sh '''
@@ -36,9 +45,13 @@ pipeline {
                 '''
             }
         }
+
         stage('Deploy') {
-            steps { sh 'docker compose up -d --no-build portal' }
+            steps {
+                sh 'docker compose up -d --no-build portal'
+            }
         }
+
         stage('Push to Docker Hub') {
             steps {
                 withCredentials([usernamePassword(credentialsId: 'dockerhub', usernameVariable: 'DH_USER', passwordVariable: 'DH_TOKEN')]) {
@@ -51,6 +64,7 @@ pipeline {
                 }
             }
         }
+
         stage('Health check') {
             steps {
                 sh '''
@@ -69,6 +83,7 @@ pipeline {
             }
         }
     }
+
     post {
         always {
             sh 'docker rm -f test-docker-$BUILD_NUMBER test-compose-$BUILD_NUMBER || true'

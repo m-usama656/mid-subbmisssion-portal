@@ -1,4 +1,5 @@
 name: portal
+
 services:
   portal:
     build: .
@@ -16,11 +17,13 @@ services:
       timeout: 3s
       retries: 5
     restart: unless-stopped
+
   tests:
     build: .
     image: ${PORTAL_IMAGE:-portal:latest}
     command: python -m pytest -v
     profiles: ["test"]
+
 volumes:
   portal-data:
     name: portal-data
