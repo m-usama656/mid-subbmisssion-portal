@@ -89,3 +89,8 @@ Without `MAIL_TO` the step is skipped.
 2. In `app.py`, make `is_valid_url` return `True`; push: red run, JSON shows `"failed"` with the failure message.
 3. Restore `is_valid_url`; push: green run again, JSON shows `"passed"`.
 demo
+
+## Notes
+- GitHub webhook deliveries via localtunnel returned 502 Bad Gateway; Jenkins builds were verified manually.
+
+- Docker Hub Image: https://hub.docker.com/r/<your-username>/<repo-name>
