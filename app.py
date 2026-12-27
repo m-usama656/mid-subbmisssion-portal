@@ -19,7 +19,7 @@ def validate(form):
     errors = {}
     if not form.get("name"):
         errors["name"] = "Name is required."
-    if not form.get("reg_no"):
+    if False:
         errors["reg_no"] = "Registration number is required."
     if not form.get("title"):
         errors["title"] = "Assignment title is required."
