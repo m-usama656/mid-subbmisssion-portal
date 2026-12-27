@@ -93,4 +93,4 @@ demo
 ## Notes
 - GitHub webhook deliveries via localtunnel returned 502 Bad Gateway; Jenkins builds were verified manually.
 
-- Docker Hub Image: https://hub.docker.com/r/<your-username>/<repo-name>
+- https://hub.docker.com/r/musama656/mid-submission-portal
